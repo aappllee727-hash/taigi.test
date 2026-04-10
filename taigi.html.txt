@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>台語測驗</title>
+<style>
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 40px;
+}
+#question {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+input {
+  font-size: 20px;
+  padding: 10px;
+  width: 250px;
+}
+#result {
+  margin-top: 15px;
+  font-size: 18px;
+}
+#progress {
+  margin-bottom: 10px;
+  color: gray;
+}
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2>台語20題測驗</h2>
+
+<div id="progress"></div>
+<div id="question"></div>
+<input id="answer" placeholder="輸入羅馬拼音" autofocus />
+<div id="result"></div>
+
+<button onclick="restart()">重新開始</button>
+
+<script>
+const data = [
+{q:"天頂", a:"thinn tíng"},
+{q:"十足", a:"tsa̍p tsiok"},
+{q:"天氣", a:"thinn khì"},
+{q:"值錢", a:"ta̍t tsînn"},
+{q:"芳味", a:"phang bī"},
+{q:"白色", a:"pe̍h sik"},
+{q:"樓梯", a:"lâu thui"},
+{q:"月娘", a:"gue̍h niû"},
+{q:"姨丈", a:"î tiūnn"},
+{q:"風吹", a:"hong tshue"},
+{q:"好天", a:"hó thinn"},
+{q:"雞卵糕", a:"ke nn̄g ko"},
+{q:"好膽", a:"hó tánn"},
+{q:"伊無來", a:"i bô lâi"},
+{q:"洗喙", a:"sé tshuì"},
+{q:"放開", a:"pàng khui"},
+{q:"三枝筆", a:"sann ki pit"},
+{q:"布店", a:"pòo tiàm"},
+{q:"講古", a:"kóng kóo"},
+{q:"樹皮", a:"tshiū phuê"},
+{q:"巷路", a:"hāng lōo"},
+{q:"竹筍", a:"tik sún"},
+{q:"壓力", a:"ap li̍k"},
+{q:"熨衫", a:"ut sann"},
+{q:"桌頂", a:"toh tíng"},
+{q:"縛骹", a:"pa̍k kha"},
+{q:"喝兩杯", a:"lim nn̄g pue"},
+{q:"滑倒", a:"ku̍t tó"},
+{q:"走去睏", a:"tsáu khì khùn"},
+{q:"關門", a:"kuainn mn̂g"},
+{q:"結婚", a:"kiat hun"}
+];
+
+let questions = [];
+let currentIndex = 0;
+let correct = 0;
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function startQuiz() {
+  questions = shuffle([...data]).slice(0, 20);
+  currentIndex = 0;
+  correct = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerText = "";
+  
+  if (currentIndex >= questions.length) {
+    showFinal();
+    return;
+  }
+
+  document.getElementById("progress").innerText =
+    `第 ${currentIndex + 1} / 20 題`;
+
+  document.getElementById("question").innerText =
+    questions[currentIndex].q;
+}
+
+document.getElementById("answer").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    let input = this.value.trim();
+    let correctAnswer = questions[currentIndex].a;
+
+    if (input === correctAnswer) {
+      correct++;
+      document.getElementById("result").innerText = "✅ 正確";
+    } else {
+      document.getElementById("result").innerText =
+        "❌ 正確答案：" + correctAnswer;
+    }
+
+    currentIndex++;
+    setTimeout(showQuestion, 800);
+  }
+});
+
+function showFinal() {
+  let percent = Math.round((correct / 20) * 100);
+  document.body.innerHTML = `
+    <h2>測驗完成 🎉</h2>
+    <p>答對 ${correct} / 20 題</p>
+    <p>答對率：${percent}%</p>
+    <button onclick="location.reload()">再測一次</button>
+  `;
+}
+
+function restart() {
+  startQuiz();
+}
+
+startQuiz();
+</script>
+
+</body>
+</html>
